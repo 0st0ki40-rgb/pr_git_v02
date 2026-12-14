@@ -9,7 +9,7 @@ def is_palindrome(text: str) -> bool:
 if __name__ == "__main__":
     sample_text = "Программирование на Python"
     res = count_vowels(sample_text)
-    print(f"Vowels count: {res}")
+    print(f"Количество гласных в строке '{sample_text}': {res}")
 
     palindrome_sample = "А роза упала на лапу Азора"
     pal_res = is_palindrome(palindrome_sample)
