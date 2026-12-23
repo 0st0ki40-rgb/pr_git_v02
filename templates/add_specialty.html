@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Добавление специальности - ОГАЭК{% endblock %}
+{% block content %}
+
+<h2 class="centered-title">Добавление специальности</h2>
+
+<div class="add-specialty-container" style="max-width: 600px; margin: 0 auto;">
+    <div class="contacts-form-block">
+        <form method="POST" class="feedback-form">
+            <div class="form-group">
+                <label for="specialty_name">Название специальности</label>
+                <input type="text" name="specialty_name" id="specialty_name" placeholder="Например: Разработка программного обеспечения..." required>
+            </div>
+            <div class="form-group">
+                <label for="qualification">Название квалификации</label>
+                <input type="text" name="qualification" id="qualification" placeholder="Например: Техник-программист" required>
+            </div>
+            <div class="form-group">
+                <label for="admission_plan">План набора (количество мест)</label>
+                <input type="number" name="admission_plan" id="admission_plan" placeholder="Например: 25" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="study_duration">Срок обучения</label>
+                <input type="text" name="study_duration" id="study_duration" placeholder="Например: 3 года 10 месяцев" required>
+            </div>
+            <div class="form-group">
+                <label for="education_type">Тип образования</label>
+                <select name="education_type" id="education_type" required>
+                    <option value="" disabled selected>-- Выберите тип образования --</option>
+                    <option value="ССО">ССО — среднее специальное образование</option>
+                    <option value="ПТО">ПТО — профессионально-техническое образование</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit" style="margin-top: 15px;">Добавить в базу данных</button>
+        </form>
+    </div>
+</div>
+<div style="margin-top: 20px; text-align: center;">
+    <a href="{{ url_for('manage_specialties') }}" style="color: #2b6cb0; text-decoration: none; font-weight: bold;">Отмена и возврат к списку</a>
+</div>
+{% endblock %}

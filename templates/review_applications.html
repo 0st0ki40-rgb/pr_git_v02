@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Рассмотрение заявлений - ОГАЭК{% endblock %}
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+    <h2 style="text-align: left; margin-bottom: 0; padding-bottom: 0; font-size: 1.6rem; letter-spacing: -0.5px; color: #1a365d;">Центр обработки и модерации заявлений абитуриентов</h2>
+    <a href="{{ url_for('account') }}" class="btn-primary" style="border-radius: 6px; font-size: 0.95rem;"><- В кабинет</a>
+</div>
+
+<!-- Вывод системных оповещений (Flash) -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert-box alert-{{ category }}" style="margin-bottom: 25px;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="table-section">
+    <!-- Применяем наш зафиксированный под 15.6 дюймов табличный стиль -->
+    <table class="data-table" style="table-layout: auto !important;">
+        <thead>
+            <tr>
+                <th style="width: 5%; text-align: center;">ID</th>
+                <th style="width: 20%;">ФИО абитуриента</th>
+                <th style="width: 10%; text-align: center;">Паспорт</th>
+                <th style="width: 22%;">Выбранный профиль</th>
+                <th style="width: 7%; text-align: center;">Балл</th>
+                <th style="width: 13%; text-align: center;">Доп. данные</th>
+                <th style="width: 23%; text-align: center;">Вынесение вердикта комиссии</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in apps %}
+            <tr style="border-bottom: 2px solid #edf2f7;">
+                <td style="text-align: center;"><strong>#{{ app.id }}</strong></td>
+                <td><strong>{{ app.user.fio }}</strong></td>
+                <td style="text-align: center; color: #4a5568; font-size: 0.9rem;">{{ app.user.username }}</td>
+                <td>
+                    {{ app.specialty.specialty_name }} 
+                    <span class="role-tag tag-user" style="padding: 2px 6px; font-size: 0.75rem;">{{ app.specialty.education_type }}</span>
+                </td>
+                <td style="text-align: center; font-weight: bold; color: #2b6cb0;">{{ app.user.certificate.gpa if app.user.certificate else '—' }}</td>
+                <td style="font-size: 0.85rem; color: #4a5568; line-height: 1.4;">
+                    🏠 Общ: <strong>{{ app.needs_dorm }}</strong><br>
+                    🎖️ Льготы: <strong>{{ app.has_privilege }}</strong><br>
+                    📅 Дата: {{ app.submission_date }}
+                </td>
+                <td>
+                    <!-- Текущий статус заявления -->
+                    <div style="margin-bottom: 10px; font-size: 0.85rem;">
+                        Текущий статус: 
+                        <span style="font-weight: bold; color: {% if app.status == 'Одобрено' %}#2f855a{% elif app.status == 'Отклонено' %}#e53e3e{% else %}#2b6cb0{% endif %};">
+                            {{ app.status }}
+                        </span>
+                    </div>
+
+                    <!-- Форма модерации (Две кнопки + Одно текстовое поле под комментарий) -->
+                    <form action="{{ url_for('moderate_application', id=app.id) }}" method="POST" style="display: flex; flex-direction: column; gap: 8px;">
+                        <textarea name="comment" rows="2" placeholder="Комментарий (время встречи или причина отказа)..." 
+                                  style="width: 100%; font-size: 0.85rem; padding: 6px; border: 1px solid #cbd5e0; border-radius: 4px; resize: none;">{{ app.comment if app.comment else '' }}</textarea>
+                        
+                        <div style="display: flex; gap: 6px; width: 100%;">
+                            <!-- Кнопка Одобрить -->
+                            <button type="submit" name="action" value="approve" class="btn-edit-action" 
+                                    style="background-color: #48bb78 !important; color: white !important; flex: 1; text-align: center; padding: 8px; border: none; cursor: pointer;">
+                                ✓ Принять
+                            </button>
+                            <!-- Кнопка Отклонить -->
+                            <button type="submit" name="action" value="reject" class="btn-delete-action" 
+                                    style="background-color: #e53e3e !important; flex: 1; text-align: center; padding: 8px; border: none; cursor: pointer;">
+                                ✕ Отказать
+                            </button>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-table-message" style="text-align: center; color: #718096; font-style: italic; padding: 30px;">
+                    Электронные заявления от абитуриентов пока не поступали.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 25px;">
+    <a href="{{ url_for('account') }}" style="color: #2b6cb0; text-decoration: none; font-weight: bold;"><- Назад в личный кабинет секретаря</a>
+</div>
+
+{% endblock %}

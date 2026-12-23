@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Реестр - ОГАЭК{% endblock %}
+{% block content %}
+
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px; border-bottom: 1px solid #e2e8f0; padding-bottom: 15px;">
+    <!-- ИСПРАВЛЕНО: Текст изменен на простой и презентабельный -->
+    <h2 style="text-align: left; margin-bottom: 0; padding-bottom: 0; font-size: 1.6rem; letter-spacing: -0.5px; color: #1a365d;">Панель управления реестром специальностей ОГАЭК</h2>
+    <a href="{{ url_for('add_specialty') }}" class="btn-primary" style="border-radius: 6px; font-size: 0.95rem;">➕ Добавить специальность</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert-box alert-{{ category }}" style="margin-bottom: 20px;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="table-section">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Специальность</th>
+                <th>Тип</th>
+                <th>Квалификация</th>
+                <th>План набора</th>
+                <th>Срок обучения</th>
+                <th style="text-align: center;">Действия (CRUD)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for spec in specialties %}
+            <tr>
+                <td><strong>#{{ spec.id }}</strong></td>
+                <td>{{ spec.specialty_name }}</td>
+                <td><span class="role-tag {{ 'tag-admin' if spec.education_type == 'ССО' else 'tag-user' }}" style="padding: 2px 8px; font-size: 0.8rem;">{{ spec.education_type }}</span></td>
+                <td>{{ spec.qualification }}</td>
+                <td><strong>{{ spec.admission_plan }} мест</strong></td>
+                <td>{{ spec.study_duration }}</td>
+                <td style="vertical-align: middle;">
+                    <div style="display: flex; gap: 8px; justify-content: center;">
+                        <a href="{{ url_for('edit_specialty', id=spec.id) }}" class="btn-edit-action">✏️ Редактировать</a>
+                        <form action="{{ url_for('delete_specialty', id=spec.id) }}" method="POST" onsubmit="return confirm('Вы уверены, что хотите удалить специальность?');">
+                            <button type="submit" class="btn-delete-action">🗑️ Удалить</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-table-message" style="text-align: center; color: #718096; font-style: italic; padding: 25px;">Справочник пуст. Нажмите кнопку выше для добавления.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{{ url_for('account') }}" style="color: #2b6cb0; text-decoration: none; font-weight: bold;"><- Назад в личный кабинет</a>
+</div>
+
+{% endblock %}

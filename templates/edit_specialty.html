@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Редактирование - ОГАЭК{% endblock %}
+{% block content %}
+<h2 class="centered-title">Редактирование специальности #{{ specialty.id }}</h2>
+
+<div class="add-specialty-container" style="max-width: 600px; margin: 0 auto;">
+    <div class="contacts-form-block">
+        <form method="POST" class="feedback-form">
+            <div class="form-group">
+                <label for="specialty_name">Название специальности</label>
+                <input type="text" name="specialty_name" id="specialty_name" value="{{ specialty.specialty_name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="qualification">Квалификация</label>
+                <input type="text" name="qualification" id="qualification" value="{{ specialty.qualification }}" required>
+            </div>
+            <div class="form-group">
+                <label for="admission_plan">План набора (мест)</label>
+                <input type="number" name="admission_plan" id="admission_plan" value="{{ specialty.admission_plan }}" min="1" required>
+            </div>
+            <div class="form-group">
+                <label for="study_duration">Срок обучения</label>
+                <input type="text" name="study_duration" id="study_duration" value="{{ specialty.study_duration }}" required>
+            </div>
+            <div class="form-group">
+                <label for="education_type">Тип образования</label>
+                <select name="education_type" id="education_type" required>
+                    <option value="ССО" {% if specialty.education_type == 'ССО' %}selected{% endif %}>ССО — среднее специальное</option>
+                    <option value="ПТО" {% if specialty.education_type == 'ПТО' %}selected{% endif %}>ПТО — профессионально-техническое</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-submit" style="margin-top: 15px;">Сохранить изменения</button>
+        </form>
+    </div>
+</div>
+<div style="margin-top: 20px; text-align: center;">
+    <a href="{{ url_for('manage_specialties') }}" style="color: #2b6cb0; text-decoration: none; font-weight: bold;">Отмена и возврат к списку</a>
+</div>
+{% endblock %}

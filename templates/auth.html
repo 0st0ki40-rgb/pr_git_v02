@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Вход - ОГАЭК{% endblock %}
+{% block content %}
+
+<div class="add-specialty-container" style="max-width: 500px; margin: 0 auto;">
+    <div class="contacts-info-block" style="border-top: 5px solid #1a365d;">
+        <!-- ИСПРАВЛЕНО: Сделали короткий и лаконичный заголовок -->
+        <h3 style="text-align: center; margin-bottom: 25px; color: #1a365d;">Вход в систему</h3>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert-box alert-{{ category }}" style="padding: 10px; margin-bottom: 15px; font-size: 0.9rem;">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <form action="{{ url_for('login') }}" method="POST" class="feedback-form">
+            <div class="form-group">
+                <label for="username">Логин / Паспорт</label>
+                <!-- ИСПРАВЛЕНО: Убраны глупые подсказки-примеры из placeholder -->
+                <input type="text" name="username" id="username" placeholder="Введите логин или серию и номер паспорта" required>
+            </div>
+            
+            <div class="form-group" style="margin-top: 15px;">
+                <label for="password">Пароль</label>
+                <input type="password" name="password" id="password" placeholder="Введите пароль" required>
+            </div>
+
+            <button type="submit" class="btn-submit" style="margin-top: 25px;">Войти</button>
+            
+            <div style="text-align: center; margin-top: 20px; border-top: 1px solid #cbd5e0; padding-top: 15px;">
+                <!-- ИСПРАВЛЕНО: Сделали кнопку регистрации просто кнопкой без лишних текстов сверху -->
+                <a href="{{ url_for('register_page') }}" class="btn-submit" style="background: linear-gradient(135deg, #48bb78 0%, #2f855a 100%) !important; text-decoration: none; display: block;">Регистрация абитуриента</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

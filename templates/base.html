@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ОГАЭК - Приемная комиссия{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="top-header-container">
+        
+        <div class="branding-banner">
+            <img src="{{ url_for('static', filename='OGAEK.jpg') }}" alt="Ошмянский государственный аграрно-экономический колледж" class="main-logo-img">
+        </div>
+
+        <header class="site-header">
+            <nav class="nav-container">
+                <a href="{{ url_for('index') }}" class="nav-link {% if active_page == 'index' %}active{% endif %}">Главная</a>
+                <a href="{{ url_for('about') }}" class="nav-link {% if active_page == 'about' %}active{% endif %}">О колледже</a>
+                <a href="{{ url_for('specialties') }}" class="nav-link {% if active_page == 'specialties' %}active{% endif %}">Специальности</a>
+                <a href="{{ url_for('account') }}" class="nav-link {% if active_page == 'account' %}active{% endif %}">Личный кабинет</a>
+                <a href="{{ url_for('contacts') }}" class="nav-link {% if active_page == 'contacts' %}active{% endif %}">Контакты</a>
+            </nav>
+        </header>
+        
+    </div>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

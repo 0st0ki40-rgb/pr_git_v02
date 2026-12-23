@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Контакты - ОГАЭК{% endblock %}
+{% block content %}
+
+<h2 class="centered-title">Контакты приёмной комиссии</h2>
+
+<!-- Вывод уведомлений об успешной отправке или ошибках формы -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert-box alert-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="contacts-vertical-layout">
+    
+    <!-- Левый блок: Информация -->
+    <div class="contacts-info-block">
+        <div class="info-group">
+            <h3>Ответственный секретарь</h3>
+            <p>Василевич Алексей Маркович</p>
+        </div>
+
+        <div class="info-group">
+            <h3>Телефон</h3>
+            <p><a href="tel:+375291017264" class="contact-link">+375291017264</a></p>
+        </div>
+
+        <div class="info-group">
+            <h3>Электронная почта</h3>
+            <p><a href="mailto:priemcollege@gmail.com" class="contact-link">priemcollege@gmail.com</a></p>
+        </div>
+
+        <div class="info-group">
+            <h3>Физический адрес</h3>
+            <p>ул. Чкалова д.15, Ошмяны, Гродненская область</p>
+        </div>
+
+        <div class="info-group">
+            <h3>График работы приемной комиссии</h3>
+            <p>Пн–Пт: 10:00 – 18:00<br>Сб: 10:00 – 14:00<br>Вс: выходной</p>
+        </div>
+    </div>
+
+    <!-- Правый блок: Форма -->
+    <div class="contacts-form-block">
+        <h3>Обратная связь</h3>
+        <form action="{{ url_for('contacts') }}" method="POST" class="feedback-form" style="margin-top: 15px;">
+            <div class="form-group">
+                <label for="email">От</label>
+                <input type="email" id="email" name="email" placeholder="Ваш E-mail" required>
+            </div>
+            <div class="form-group">
+                <label for="subject">Тема</label>
+                <input type="text" id="subject" name="subject" placeholder="Тема вашего сообщения" required>
+            </div>
+            <div class="form-group">
+                <label for="message">Ваше сообщение</label>
+                <textarea id="message" name="message" rows="6" placeholder="Текст сообщения" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Отправить</button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

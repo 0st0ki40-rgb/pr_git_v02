@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Главная - ОГАЭК{% endblock %}
+{% block content %}
+<div class="hero-section">
+    <h1>Ошмянский государственный аграрно-экономический колледж</h1>
+    <p class="hero-sub">Выбери дело по душе и стань востребованным специалистом!</p>
+    <!-- ИСПРАВЛЕНО: Текст изменен на «Подать заявление», ведет в Личный кабинет/Авторизацию -->
+    <a href="{{ url_for('account') }}" class="btn-primary">Подать заявление онлайн</a>
+</div>
+
+<section class="info-section">
+    <h2>О колледже</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Более 70 лет</h3>
+            <p>опыта с 1953 года</p>
+        </div>
+        <div class="stat-card">
+            <h3>12 000+</h3>
+            <p>выпускников</p>
+        </div>
+        <div class="stat-card">
+            <h3>15+</h3>
+            <p>специальностей</p>
+        </div>
+        <div class="stat-card">
+            <h3>98%</h3>
+            <p>Трудоустройство</p>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>Специальности после 9 класса</h2>
+    <div class="cards-grid">
+        <div class="spec-card">
+            <div class="card-icon">💻</div>
+            <h3>Техник-программист</h3>
+            <p><strong>Срок обучения:</strong><br>3 года 10 месяцев</p>
+            <p><strong>Квалификация:</strong><br>Техник-программист</p>
+            <!-- ИСПРАВЛЕНО: Ведет на динамическую страницу просмотра всех специальностей -->
+            <a href="{{ url_for('specialties') }}" class="btn-more">Подробнее -></a>
+        </div>
+        <div class="spec-card">
+            <div class="card-icon">📊</div>
+            <h3>Бухгалтер</h3>
+            <p><strong>Срок обучения:</strong><br>3 года</p>
+            <p><strong>Квалификация:</strong><br>Бухгалтер</p>
+            <!-- ИСПРАВЛЕНО: Ведет на динамическую страницу просмотра всех специальностей -->
+            <a href="{{ url_for('specialties') }}" class="btn-more">Подробнее -></a>
+        </div>
+        <div class="spec-card">
+            <div class="card-icon">🔧</div>
+            <h3>Техник-механик</h3>
+            <p><strong>Срок обучения:</strong><br>3 года 6 месяцев</p>
+            <p><strong>Квалификация:</strong><br>Техник-механик</p>
+            <!-- ИСПРАВЛЕНО: Ведет на динамическую страницу просмотра всех специальностей -->
+            <a href="{{ url_for('specialties') }}" class="btn-more">Подробнее -></a>
+        </div>
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>Почему стоит поступить в ОГАЭК?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-title">🎓 Качественное обучение</div>
+            <p>Колледж славится качеством обучения и хорошей материально-технической базой</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-title">⚙️ Практика на производстве</div>
+            <p>Студенты получают навыки, востребованные в сельском хозяйстве и экономике региона</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-title">👨‍🏫 Квалифицированные преподаватели</div>
+            <p>Опытные мастера производственного обучения</p>
+        </div>
+    </div>
+</section>
+
+<div class="cta-section">
+    <!-- ИСПРАВЛЕНО: Текст изменен на призыв к подаче электронных заявлений -->
+    <p>Сделай первый шаг к успешному будущему прямо сейчас!</p>
+    <a href="{{ url_for('account') }}" class="btn-primary">Перейти в личный кабинет и подать заявление</a>
+</div>
+{% endblock %}

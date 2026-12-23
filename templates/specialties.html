@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Специальности - ОГАЭК{% endblock %}
+{% block content %}
+
+<p style="text-align: center; margin-bottom: 30px; color: #4a5568; font-weight: 500; font-size: 1.05rem;">
+    💡 Нажмите на название любой специальности, чтобы мгновенно перейти к подаче заявления на этот профиль!
+</p>
+
+<section class="table-section">
+    <h2>Среднее специальное образование (после 9 классов)</h2>
+    <table class="data-table public-table">
+        <thead>
+            <tr>
+                <th>Специальности (Кликните для выбора)</th>
+                <th>Квалификация</th>
+                <th>План набора</th>
+                <th>Срок обучения</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for specialty in specialties_sso %}
+            <tr>
+                <!-- ИСПРАВЛЕНО: Название специальности теперь ведет в ЛК и передает свой ID -->
+                <td>
+                    <a href="{{ url_for('account', select_spec=specialty.id) }}" style="color: #2b6cb0; text-decoration: none; font-weight: 600; display: block;" class="spec-link-click">
+                        📝 {{ specialty.specialty_name }}
+                    </a>
+                </td>
+                <td>{{ specialty.qualification }}</td>
+                <td><strong>{{ specialty.admission_plan }} мест</strong></td>
+                <td>{{ specialty.study_duration }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty-table-message" style="text-align: center; color: #718096; font-style: italic; padding: 20px;">В базе данных пока нет специальностей ССО.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<section class="table-section" style="margin-top: 50px;">
+    <h2>Профессионально-техническое образование (ПТО)</h2>
+    <table class="data-table public-table">
+        <thead>
+            <tr>
+                <th>Специальности (Кликните для выбора)</th>
+                <th>Квалификация</th>
+                <th>План набора</th>
+                <th>Срок обучения</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for specialty in specialties_pto %}
+            <tr>
+                <!-- ИСПРАВЛЕНО: Название специальности теперь ведет в ЛК и передает свой ID -->
+                <td>
+                    <a href="{{ url_for('account', select_spec=specialty.id) }}" style="color: #2b6cb0; text-decoration: none; font-weight: 600; display: block;" class="spec-link-click">
+                        📝 {{ specialty.specialty_name }}
+                    </a>
+                </td>
+                <td>{{ specialty.qualification }}</td>
+                <td><strong>{{ specialty.admission_plan }} мест</strong></td>
+                <td>{{ specialty.study_duration }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="empty-table-message" style="text-align: center; color: #718096; font-style: italic; padding: 20px;">В базе данных пока нет специальностей ПТО.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+<!-- Небольшой красивый эффект при наведении на ссылки в таблице -->
+<style>
+.spec-link-click:hover {
+    color: #1a365d !important;
+    text-decoration: underline !important;
+}
+</style>
+
+{% endblock %}

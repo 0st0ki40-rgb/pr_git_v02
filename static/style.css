@@ -1,0 +1,481 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f4f7f6 0%, #e9eff5 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+    padding-bottom: 40px;
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   1. ОПТИМАЛЬНАЯ ШИРИНА ПОД МОНИТОР 15.6" (РАСШИРЕНО ДО 1260px)
+   ========================================================================== */
+.top-header-container {
+    max-width: 1320px; /* Сбалансированная ширина: таблицы будут просторными, а кнопки не сожмутся */
+    width: 95%;
+    margin: 20px auto 0 auto;
+    border: 1px solid #cbd5e0;
+    border-radius: 12px 12px 0 0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(26, 54, 93, 0.06);
+}
+
+/* Блок для изображения-баннера */
+.branding-banner {
+    width: 100%;
+    height: 250px; /* Комфортная высота шапки сайта */
+    background-color: #1a365d;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ИСПРАВЛЕНО: Растягиваем картинку OGAEK.jpg на всю ширину блока шапки */
+.main-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.site-header {
+    background-color: #1a365d;
+    border-bottom: 4px solid #2b6cb0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-container {
+    max-width: 1260px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Крупные, широкие кнопки главного меню */
+.nav-link {
+    flex: 1;
+    text-align: center;
+    padding: 22px 10px; /* Высокие солидные кнопки навигации */
+    text-decoration: none;
+    color: #e2e8f0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.nav-link:last-child {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: #2b6cb0;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* ==========================================================================
+   2. УВЕЛИЧЕННАЯ КОНТЕНТНАЯ ПОДЛОЖКА
+   ========================================================================== */
+.main-content {
+    max-width: 1320px; /* Строго совпадает с навигацией верхнего меню */
+    width: 95%;
+    margin: 15px auto 40px auto;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 0 0 12px 12px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(26, 54, 93, 0.06);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-size: 1.8rem;
+    color: #1a365d;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65px;
+    height: 3px;
+    background-color: #2b6cb0;
+    border-radius: 2px;
+}
+
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #2b6cb0 0%, #1a365d 100%);
+    color: #ffffff;
+    padding: 13px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(43, 108, 176, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(43, 108, 176, 0.4);
+}
+/* ==========================================================================
+   3. ГЛАВНАЯ СТРАНИЦА (INDEX)
+   ========================================================================== */
+.hero-section {
+    text-align: center;
+    background: linear-gradient(135deg, #ebf8ff 0%, #bee3f8 100%);
+    border: 2px solid #90cdf4;
+    padding: 50px 30px;
+    margin-bottom: 40px;
+    border-radius: 10px;
+}
+
+.hero-section h1 {
+    font-size: 2rem;
+    color: #2b6cb0;
+    margin-bottom: 15px;
+}
+
+.hero-sub {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #2d3748;
+}
+
+.info-section {
+    margin-bottom: 50px;
+}
+
+/* Сетки для карточек и блоков статистики */
+.stats-grid, .cards-grid, .features-grid {
+    display: grid;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.stats-grid { grid-template-columns: repeat(4, 1fr); }
+.cards-grid { grid-template-columns: repeat(3, 1fr); }
+.features-grid { grid-template-columns: repeat(3, 1fr); }
+
+/* Стилизация информационных карточек */
+.stat-card, .spec-card, .feature-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover, .spec-card:hover, .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.08);
+    border-color: #bee3f8;
+}
+
+.stat-card { 
+    text-align: center; 
+    background-color: #f7fafc;
+    border-top: 4px solid #2b6cb0;
+}
+.stat-card h3 { font-size: 1.6rem; color: #2b6cb0; margin-bottom: 5px; }
+
+.spec-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border-top: 4px solid #1a365d;
+}
+.card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+.spec-card h3 { color: #1a365d; font-size: 1.2rem; margin-bottom: 15px; }
+.spec-card p { font-size: 0.95rem; color: #4a5568; margin-bottom: 15px; }
+
+.btn-more {
+    margin-top: auto;
+    background-color: #2b6cb0;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-more:hover { background-color: #1a365d; }
+
+.feature-card { background-color: #fcfcfc; }
+.feature-title { font-weight: 700; color: #2b6cb0; margin-bottom: 10px; }
+
+.cta-section {
+    border: 2px solid #cbd5e0;
+    padding: 35px;
+    text-align: center;
+    border-radius: 10px;
+    background-color: #f7fafc;
+}
+.cta-section p { font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; color: #1a365d; }
+
+/* ==========================================================================
+   4. ИСПРАВЛЕНО: АДАПТИВНАЯ ТАБЛИЦА С ЗАЩИТОЙ КНОПОК И ОТСТУПАМИ ОТ ТЕКСТА
+   ========================================================================== */
+.table-section { margin-bottom: 40px; }
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    border-radius: 8px;
+    overflow: hidden;
+    
+    /* ИСПРАВЛЕНО: Изменили на auto, чтобы браузер сам эластично распределял ширину колонок */
+    table-layout: auto; 
+}
+
+.data-table th { 
+    background-color: #1a365d; 
+    color: #ffffff;
+    font-weight: 600; 
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 16px 15px;
+}
+
+
+/* ИСПРАВЛЕНО: Тонкая настройка ширины шапок колонок */
+.data-table th:nth-child(1) { width: 500px; text-align: center; }  /* ID */
+.data-table th:nth-child(2) { width: auto; text-align: left; }    /* Название специальности забирает всё свободное место */
+.data-table th:nth-child(4) { width: 200px; text-align: left; }     /* Квалификация */
+.data-table th:nth-child(5) { width: 120px; text-align: center; } /* План набора */
+.data-table th:nth-child(6) { width: 130px; text-align: center; } /* Срок обучения */
+.data-table th:nth-child(7) { width: 250px; text-align: center; } 
+
+/* Настройка ячеек данных */
+.data-table td {
+    padding: 18px 15px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid #e2e8f0;
+    
+    /* Правильный перенос строк строго по пробелам */
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+}
+
+/* ИСПРАВЛЕНО: Добавили конский отступ справа для текста, чтобы он гарантированно не прилипал к кнопкам */
+.data-table td:nth-child(2), .data-table td:nth-child(4) {
+    padding-right: 35px !important;
+}
+
+/* ИСПРАВЛЕНО: Запрет переноса букв для ССО/ПТО */
+.data-table td:nth-child(3) {
+    white-space: nowrap !important;
+    font-weight: bold;
+    color: #2b6cb0;
+}
+
+.data-table td:nth-child(1),
+.data-table td:nth-child(3),
+.data-table td:nth-child(5),
+.data-table td:nth-child(6) {
+    text-align: center;
+}
+
+.data-table tbody tr:nth-child(even) { background-color: #f7fafc; }
+.data-table tbody tr:hover { background-color: #edf2f7; }
+
+/* ==========================================================================
+   5. СТРАНИЦА «КОНТАКТЫ» И ЛИЧНЫЙ КАБИНЕТ (БЛОКИ И ФОРМЫ)
+   ========================================================================== */
+.centered-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #1a365d;
+    font-weight: 700;
+}
+
+/* Контейнер выстраивает рамки по горизонтали */
+.contacts-vertical-layout {
+    display: flex;
+    flex-direction: row; /* Бок о бок по горизонтали на экранах ноутбуков */
+    gap: 35px;
+    width: 100%;
+    align-items: stretch; /* Одинаковая высота обеих рамок */
+}
+
+/* Левая рамка - Контактные данные */
+.contacts-info-block {
+    flex: 1;
+    border: 1px solid #cbd5e0;
+    border-radius: 10px;
+    padding: 35px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(26, 54, 93, 0.02);
+    border-left: 5px solid #1a365d;
+}
+
+/* Правая рамка - Форма обратной связи */
+.contacts-form-block {
+    flex: 1;
+    border: 1px solid #cbd5e0;
+    border-radius: 10px;
+    padding: 35px;
+    background-color: #f7fafc;
+    box-shadow: 0 4px 12px rgba(26, 54, 93, 0.02);
+    border-top: 5px solid #2b6cb0;
+}
+
+.info-group { margin-bottom: 22px; }
+.info-group:last-child { margin-bottom: 0; }
+.info-group h3 { font-size: 1.1rem; margin-bottom: 6px; color: #1a365d; font-weight: 700; }
+.info-group p { color: #4a5568; }
+.contact-link { color: #2b6cb0; font-weight: 600; text-decoration: none; }
+.contact-link:hover { text-decoration: underline; color: #1a365d; }
+
+/* Поля формы и ввод текста */
+.feedback-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.form-group label { font-weight: 600; font-size: 0.95rem; color: #2d3748; }
+
+.form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+/* Фиксация размеров поля сообщения, чтобы убрать баг с потерей кнопки */
+.form-group textarea {
+    resize: none !important;
+}
+
+/* Мягкое неоновое свечение вокруг полей ввода при клике (фокусе) */
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    outline: none;
+    border-color: #2b6cb0;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.25);
+}
+
+/* Принудительный сине-лазурный градиент для кнопок, сбрасывающий дефолт Safari/Chrome */
+.btn-submit {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    display: block !important;
+    width: 100% !important;
+    padding: 14px !important;
+    border: none !important;
+    border-radius: 6px !important;
+    background: linear-gradient(135deg, #2b6cb0 0%, #1a365d 100%) !important;
+    background-color: #2b6cb0 !important;
+    color: #ffffff !important;
+    font-size: 1rem !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    margin-top: 5px;
+    box-shadow: 0 4px 12px rgba(43, 108, 176, 0.2);
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 6px 15px rgba(43, 108, 176, 0.3) !important;
+    background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%) !important;
+}
+
+/* Элементы Личного Кабинета */
+.role-tag { padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; }
+.tag-admin { background-color: #feebc8; color: #c05621; }
+.tag-user { background-color: #ebf8ff; color: #2b6cb0; }
+
+/* ИСПРАВЛЕНО: Горизонтальные, крупные, не сжимающиеся кнопки в таблице CRUD */
+.btn-edit-action {
+    display: inline-block !important;
+    background-color: #ecc94b !important;
+    color: #1a202c !important;
+    padding: 10px 16px !important; /* Увеличили внутренние отступы для читаемости */
+    border-radius: 4px !important;
+    text-decoration: none !important;
+    font-size: 0.85rem !important;
+    font-weight: bold !important;
+    white-space: nowrap !important; /* Намертво запрещаем переносить текст внутри кнопки */
+    transition: background 0.2s !important;
+}
+.btn-edit-action:hover { background-color: #d69e2e !important; }
+
+.btn-delete-action {
+    display: inline-block !important;
+    background-color: #f56565 !important;
+    color: white !important;
+    padding: 10px 16px !important; /* Кнопки стали широкими и красивыми */
+    border-radius: 4px !important;
+    border: none !important;
+    cursor: pointer !important;
+    font-size: 0.85rem !important;
+    font-weight: bold !important;
+    white-space: nowrap !important; /* Текст «Удалить» всегда будет в одну строчку */
+    transition: background 0.2s !important;
+}
+.btn-delete-action:hover { background-color: #e53e3e !important; }
+
+/* Оповещения и Flash-уведомления */
+.alert-box { padding: 15px; border-radius: 6px; font-weight: 500; text-align: center; margin-bottom: 20px; }
+.alert-success { background-color: #c6f6d5; color: #22543d; border: 1px solid #9ae6b4; }
+.alert-error { background-color: #fed7d7; color: #742a2a; border: 1px solid #feb2b2; }
+
+/* ==========================================================================
+   6. МОБИЛЬНАЯ АДАПТИВНОСТЬ
+   ========================================================================== */
+@media (max-width: 768px) {
+    .stats-grid, .cards-grid, .features-grid { grid-template-columns: 1fr; }
+    .main-content { padding: 25px 15px; margin: 15px auto; border-radius: 12px; }
+    .top-header-container { margin: 10px 10px 0 10px; border-radius: 12px; }
+    .branding-banner { height: 140px; margin-bottom: 8px; } 
+    .nav-container { flex-direction: column; }
+    .contacts-vertical-layout { flex-direction: column; gap: 25px; }
+}
+/* ==========================================================================
+   ИСПРАВЛЕНО: СВОБОДНЫЕ СТИЛИ ДЛЯ ПУБЛИЧНОЙ СТРАНИЦЫ ПРОСМОТРА СПЕЦИАЛЬНОСТЕЙ
+   ========================================================================== */
+/* Включаем эластичный автоматический расчет ширины специально под 4 колонки */
+
+/* Выделяем под название специальности львиную долю места (45% всей ширины) */
+
+
+
+
+
+/* Убираем центрирование текста для первой колонки, чтобы красиво читалось слева */
+.public-table td:nth-child(1) {
+    text-align: left !important;
+    padding-right: 20px;
+}

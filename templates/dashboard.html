@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет - ОГАЭК{% endblock %}
+{% block content %}
+
+<div class="account-header" style="border-bottom: 2px dashed #cbd5e0; padding-bottom: 20px; margin-bottom: 30px;">
+    <h2>Личный кабинет</h2>
+    <div class="user-badge" style="display: flex; justify-content: space-between; align-items: center; background: #f7fafc; padding: 12px 20px; border-radius: 8px; margin-top: 15px; border: 1px solid #e2e8f0;">
+        <p>Пользователь: <strong>{{ user.fio }}</strong></p>
+        <p>Доступ: <span class="role-tag {{ 'tag-admin' if user.role == 'admin' else 'tag-user' }}">{{ 'Секретарь' if user.role == 'admin' else 'Абитуриент' }}</span></p>
+        <a href="{{ url_for('logout') }}" style="color: #e53e3e; text-decoration: none; font-weight: 600;">Выйти</a>
+    </div>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert-box alert-{{ category }}" style="margin-bottom: 20px;">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+{% if user.role == 'admin' %}
+<!-- ==========================================================================
+     ИНТЕРФЕЙС АДМИНИСТРАТОРА (СЕКРЕТАРЯ)
+     ========================================================================== -->
+<div class="admin-panel-box" style="background: #fffaf0; border: 1px solid #feebc8; border-left: 5px solid #dd6b20; padding: 30px; border-radius: 8px;">
+    <h3>Панель администрирования справочников и заявлений</h3>
+    <p>Используйте инструменты управления для актуализации базы данных специальностей и вынесения официальных решений по поданным электронным анкетам абитуриентов.</p>
+    <div style="display: flex; gap: 15px; margin-top: 20px;">
+        <a href="{{ url_for('manage_specialties') }}" class="btn-primary" style="border-radius: 6px;">⚙️ Управление специальностями</a>
+        <a href="{{ url_for('review_applications') }}" class="btn-primary" style="background: linear-gradient(135deg, #48bb78 0%, #2f855a 100%); border-radius: 6px;">📋 Рассмотрение заявлений абитуриентов</a>
+    </div>
+</div>
+
+{% else %}
+<!-- ==========================================================================
+     ИНТЕРФЕЙС АБИТУРИЕНТА (НАЧАЛО КАРКАСА ЛК)
+     ========================================================================== -->
+<div class="contacts-vertical-layout">
+    <!-- Левый блок: Монитор статуса и калькулятор -->
+    <div class="contacts-info-block">
+        <h3>Статус вашего заявления</h3>
+        
+        {% if user.application %}
+            <div style="margin-top: 15px; padding: 15px; background: #f7fafc; border-radius: 6px; 
+                        border-left: 5px solid {% if user.application.status == 'Одобрено' %}#48bb78{% elif user.application.status == 'Отклонено' %}#f56565{% else %}#2b6cb0{% endif %};">
+                <p><strong>Специальность:</strong> {{ user.application.specialty.specialty_name }}</p>
+                <p><strong>Тип образования:</strong> {{ user.application.specialty.education_type }}</p>
+                <p><strong>Дата регистрации:</strong> {{ user.application.submission_date }}</p>
+                <p><strong>Средний балл аттестата:</strong> {{ user.certificate.gpa }}</p>
+                
+                <p><strong>Решение комиссии:</strong> 
+                    <span style="font-weight: bold; color: {% if user.application.status == 'Одобрено' %}#2f855a{% elif user.application.status == 'Отклонено' %}#e53e3e{% else %}#2b6cb0{% endif %};">
+                        {{ user.application.status }}
+                    </span>
+                </p>
+
+                {% if user.application.comment %}
+                <div style="margin-top: 12px; padding: 10px; background: #fff; border: 1px dashed #cbd5e0; border-radius: 4px; font-size: 0.9rem;">
+                    <strong>Комментарий приёмной комиссии:</strong>
+                    <p style="color: #4a5568; margin-top: 4px; font-style: italic;">{{ user.application.comment }}</p>
+                </div>
+                {% endif %}
+            </div>
+        {% else %}
+            <div style="margin-top: 15px; padding: 15px; background: #f7fafc; border-radius: 6px; border-left: 4px solid #718096;">
+                <p style="color: #718096; font-style: italic;">Вы еще не подали документы. Заполните электронную форму справа.</p>
+            </div>
+        {% endif %}
+
+        <h3 style="margin-top: 30px;">🧮 Калькулятор среднего балла</h3>
+        <div style="display: flex; gap: 10px; margin-top: 10px; margin-bottom: 10px;">
+            <input type="number" id="calc_sum" placeholder="Сумма оценок" style="padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; flex: 1;">
+            <input type="number" id="calc_count" placeholder="Кол-во предметов" style="padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; flex: 1;">
+        </div>
+        <button type="button" onclick="runCalc()" class="btn-more" style="width: 100%; border: none; cursor: pointer; text-align: center; display: block;">Вычислить балл</button>
+    </div>
+    <!-- Правый блок: Форма подачи документов с автовыбором -->
+    <div class="contacts-form-block">
+        <h3>Подача электронных документов</h3>
+        <form action="{{ url_for('submit_application') }}" method="POST" class="feedback-form" style="margin-top: 15px;">
+            
+            <div class="form-group">
+                <label for="specialty_id">Выбор специальности</label>
+                <select name="specialty_id" id="specialty_id" required>
+                    <option value="" disabled {% if not user.application and not request.args.get('select_spec') %}selected{% endif %}>-- Выберите из перечня --</option>
+                    {% for spec in all_specialties %}
+                        <!-- ИСПРАВЛЕНО: Элемент становится выбранным, если он подан ранее ИЛИ если его ID пришел из вкладки Специальности -->
+                        <option value="{{ spec.id }}" 
+                            {% if user.application and user.application.specialty_id == spec.id %}
+                                selected
+                            {% elif request.args.get('select_spec')|int == spec.id %}
+                                selected
+                            {% endif %}>
+                            {{ spec.specialty_name }} ({{ spec.education_type }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="graduation_year">Год окончания учебного заведения</label>
+                <input type="number" name="graduation_year" id="graduation_year" min="1950" max="2027" placeholder="Например: 2026" value="{{ user.certificate.graduation_year if user.certificate else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gpa">Средний балл аттестата</label>
+                <input type="number" name="gpa" id="gpa" step="0.01" min="1" max="10" placeholder="Например: 8.45" value="{{ user.certificate.gpa if user.certificate else '' }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>Потребность в общежитии</label>
+                <select name="needs_dorm">
+                    <option value="Нет" {% if user.application and user.application.needs_dorm == 'Нет' %}selected{% endif %}>Не нуждаюсь</option>
+                    <option value="Да" {% if user.application and user.application.needs_dorm == 'Да' %}selected{% endif %}>Нуждаюсь в общежитии</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Наличие льгот</label>
+                <select name="has_privilege">
+                    <option value="Нет" {% if user.application and user.application.has_privilege == 'Нет' %}selected{% endif %}>Нет льгот</option>
+                    <option value="Да" {% if user.application and user.application.has_privilege == 'Да' %}selected{% endif %}>Имеются льготы</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Отправить заявление</button>
+        </form>
+    </div>
+</div>
+
+<script>
+function runCalc() {
+    var sum = parseFloat(document.getElementById('calc_sum').value);
+    var count = parseInt(document.getElementById('calc_count').value);
+    if (sum > 0 && count > 0) {
+        var res = (sum / count).toFixed(2);
+        document.getElementById('gpa').value = res;
+        alert('Средний балл рассчитан: ' + res + ' и перенесен в форму заявления!');
+    } else {
+        alert('Заполните поля калькулятора числовыми значениями оценок!');
+    }
+}
+</script>
+{% endif %}
+
+{% endblock %}
